@@ -1,0 +1,16 @@
+.login-box, .register-box {
+    width: 360px;
+    TEXT-ALIGN: CENTER;
+    margin: auto;
+}
+.row {
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex
+;
+    -webkit-flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-right: -6.5px;
+    margin-left: -72.5px;
+}

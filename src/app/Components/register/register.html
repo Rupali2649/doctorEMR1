@@ -1,0 +1,200 @@
+
+<!-- <div class="hold-transition register-page">
+<div class="register-box">
+  <div class="card card-outline card-primary">
+    <div class="card-header text-center">
+      <a href="../../index2.html" class="h1"><b>ADMIN-</b>EMR</a>
+    </div>
+    <div class="card-body">
+      <p class="login-box-msg">Register</p>
+
+      <form [formGroup]="registerForm">
+        <div class="input-group mb-3">
+          <input type="text" class="form-control" placeholder="Full name" formControlName="fullname" id="name">
+          <div class="input-group-append">
+            <div class="input-group-text">
+              <span class="fas fa-user"></span>
+            </div>
+          </div>
+        </div>
+        <div class="input-group mb-3">
+          <input type="email" class="form-control" placeholder="Email" formControlName="email" id="email">
+          <div class="input-group-append">
+            <div class="input-group-text">
+              <span class="fas fa-envelope"></span>
+            </div>
+          </div>
+        </div>
+        <div class="input-group mb-3">
+          <input type="password" class="form-control" placeholder="Password" formControlName="password" id="password">
+          <div class="input-group-append">
+            <div class="input-group-text">
+              <span class="fas fa-lock"></span>
+            </div>
+          </div>
+        </div>
+        <div class="input-group mb-3">
+          <input type="number" class="form-control" placeholder="Contact"  formControlName="contact" id="contact">
+          <div class="input-group-append">
+            <div class="input-group-text">
+              <span class="fas fa-lock"></span>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <!-- <div class="col-8">
+            <div class="icheck-primary">
+              <input type="checkbox" id="agreeTerms" name="terms" value="agree">
+              <label for="agreeTerms">
+               I agree to the <a href="#">terms</a>
+              </label>
+            </div>
+<<<<<<< HEAD
+          <
+          <div class="col-4">
+=======
+          </div> -->
+          <!-- /.col -->
+          <div class="col-12">
+>>>>>>> a817414ccbad127dde9634d2fc68672f1eb928fa
+            <button type="button" class="btn btn-primary btn-block" (click)="save()" >Register</button>
+          </div>
+         
+        </div>
+      </form>
+
+<<<<<<< HEAD
+   
+=======
+     
+>>>>>>> a817414ccbad127dde9634d2fc68672f1eb928fa
+
+      <!-- <a href="login.html" class="text-center">I already have a membership</a> -->
+    </div>
+   
+  </div>
+</div> -->
+
+<div class="hold-transition register-page">
+  <div class="register-box">
+    <div class="card card-outline card-primary">
+      <div class="card-header text-center">
+        <a class="h1"><b>ADMIN-</b>EMR</a>
+      </div>
+      <div class="card-body">
+        <p class="login-box-msg">Register as Doctor</p>
+
+        <form [formGroup]="registerForm" (ngSubmit)="save()" novalidate>
+          <!-- Full name -->
+          <div class="input-group mb-3">
+            <input type="text" class="form-control" placeholder="Full name"
+                   formControlName="fullname" id="fullname" />
+            <div class="input-group-append">
+              <div class="input-group-text"><span class="fas fa-user"></span></div>
+            </div>
+          </div>
+          <div *ngIf="f.fullname.touched && f.fullname.invalid" class="text-danger small mb-2">
+            <div *ngIf="f.fullname.errors?.required">Full name is required.</div>
+            <div *ngIf="f.fullname.errors?.minlength">Name is too short.</div>
+          </div>
+
+          <!-- Email -->
+          <div class="input-group mb-3">
+            <input type="email" class="form-control" placeholder="Email"
+                   formControlName="email" id="email" />
+            <div class="input-group-append">
+              <div class="input-group-text"><span class="fas fa-envelope"></span></div>
+            </div>
+          </div>
+          <div *ngIf="f.email.touched && f.email.invalid" class="text-danger small mb-2">
+            <div *ngIf="f.email.errors?.required">Email is required.</div>
+            <div *ngIf="f.email.errors?.email">Enter a valid email.</div>
+          </div>
+
+          <!-- Password -->
+          <div class="input-group mb-3">
+            <input type="password" class="form-control" placeholder="Password"
+                   formControlName="password" id="password" />
+            <div class="input-group-append">
+              <div class="input-group-text"><span class="fas fa-lock"></span></div>
+            </div>
+          </div>
+          <div *ngIf="f.password.touched && f.password.invalid" class="text-danger small mb-2">
+            <div *ngIf="f.password.errors?.required">Password is required.</div>
+            <div *ngIf="f.password.errors?.minlength">Password must be at least 6 characters.</div>
+          </div>
+
+          <!-- Confirm password -->
+          <div class="input-group mb-3">
+            <input type="password" class="form-control" placeholder="Confirm Password"
+                   formControlName="confirmPassword" />
+            <div class="input-group-append">
+              <div class="input-group-text"><span class="fas fa-check"></span></div>
+            </div>
+          </div>
+          <div *ngIf="(f.confirmPassword.touched || f.password.touched) && registerForm.errors?.passwordMismatch"
+               class="text-danger small mb-2">
+            Passwords do not match.
+          </div>
+
+          <!-- Contact / Mobile -->
+          <div class="input-group mb-3">
+            <input type="tel" class="form-control" placeholder="Contact (10 digits)"
+                   formControlName="contact" id="contact" />
+            <div class="input-group-append">
+              <div class="input-group-text"><span class="fas fa-phone"></span></div>
+            </div>
+          </div>
+          <div *ngIf="f.contact.touched && f.contact.invalid" class="text-danger small mb-2">
+            <div *ngIf="f.contact.errors?.required">Contact is required.</div>
+            <div *ngIf="f.contact.errors?.pattern">Enter a valid 10-digit mobile number.</div>
+          </div>
+
+          <!-- Hospital Name -->
+          <div class="input-group mb-3">
+            <input type="text" class="form-control" placeholder="Hospital Name"
+                   formControlName="hospitalName" />
+            <div class="input-group-append">
+              <div class="input-group-text"><span class="fas fa-hospital"></span></div>
+            </div>
+          </div>
+          <div *ngIf="f.hospitalName.touched && f.hospitalName.invalid" class="text-danger small mb-2">
+            Hospital name is required.
+          </div>
+
+          <!-- role hidden for doctor -->
+          <input type="hidden" formControlName="role" />
+
+          <div class="row">
+            <div class="col-8">
+              <div class="icheck-primary">
+                <input type="checkbox" id="agreeTerms" />
+                <label for="agreeTerms">
+                  I agree to the <a href="#">terms</a>
+                </label>
+              </div>
+            </div>
+            <div class="col-4">
+              <button
+                [disabled]="loading"
+                type="submit"
+                class="btn btn-primary btn-block">
+                <span *ngIf="!loading">Register</span>
+                <span *ngIf="loading">Registering...</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div *ngIf="serverError" class="mt-3 text-danger">
+          {{ serverError }}
+        </div>
+
+        <p class="mt-3 mb-0">
+          <a (click)="goToLogin()" class="text-center" style="cursor:pointer">I already have a membership</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,7 @@
+.navbar-nav ml-auto flex-row{
+   align-items: end;
+   justify-content: flex-end;
+   float: right;
+   margin-left: auto;
+ 
+}

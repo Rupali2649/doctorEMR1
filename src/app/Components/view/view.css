@@ -1,0 +1,16 @@
+
+    .vital-box {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 16px;
+      margin-bottom: 1rem;
+    }
+    .vital-item {
+      background: #f8f9fa;
+      padding: 8px 15px;
+      border-radius: 5px;
+    }
+    .rx-table th, .rx-table td {
+      vertical-align: middle !important;
+    }
